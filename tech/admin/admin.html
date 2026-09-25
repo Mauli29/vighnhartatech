@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Vighnaharta Tech</title>
+    
+    <!-- Supabase CDN, FontAwesome & jsPDF (for PDF export) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
+    <style>
+        /* Global & Admin Panel CSS */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header & Logo Styling */
+        .header {
+            background-color: #0f172a;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo img {
+            max-height: 45px;
+            width: auto;
+            border-radius: 50%; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Date Filter Controls Styling */
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .date-input {
+            padding: 9px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .btn {
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-search { background-color: #10b981; } 
+        .btn-search:hover { background-color: #059669; }
+
+        .btn-clear { background-color: #64748b; } 
+        .btn-clear:hover { background-color: #475569; }
+
+        .btn-refresh { background-color: #0ea5e9; } 
+        .btn-refresh:hover { background-color: #0284c7; }
+
+        .btn-pdf { background-color: #ef4444; } 
+        .btn-pdf:hover { background-color: #dc2626; }
+
+        /* Table Styling */
+        .table-wrapper {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td a {
+            color: #0ea5e9;
+            text-decoration: none;
+        }
+
+        td a:hover { text-decoration: underline; }
+        
+        .message-cell {
+            max-width: 300px;
+            word-wrap: break-word; 
+        }
+
+        .sr-no-cell {
+            font-weight: bold;
+            color: #475569;
+            text-align: center;
+            width: 50px;
+        }
+
+        /* Mobile View */
+        @media (max-width: 768px) {
+            .header { flex-direction: column; align-items: flex-start; }
+            .filter-group { flex-wrap: wrap; width: 100%; }
+            .btn { flex: 1; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Dashboard Header with Logo and Filters -->
+        <div class="header">
+            <div class="logo">
+                <img src="/logo.jpg" alt="Vighnaharta Tech Logo" onerror="this.src='https://via.placeholder.com/45'">
+                <span>Admin Panel</span>
+            </div>
+            
+            <div class="filter-group">
+                <input type="date" id="dateFilter" class="date-input">
+                <button class="btn btn-search" onclick="applyFilter()"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                <button class="btn btn-clear" onclick="clearFilter()"><i class="fa-solid fa-xmark"></i> Clear</button>
+                <button class="btn btn-refresh" onclick="fetchMessages()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                <button class="btn btn-pdf" onclick="downloadPDF()"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-wrapper">
+            <table id="messageTable">
+                <thead>
+                    <tr>
+                        <th style="text-align: center;">Sr No.</th> <!-- Added Sr No Header -->
+                        <th>Date & Time</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 20px;">Loading messages...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Supabase Setup
+        const supabaseUrl = 'https://bykqqyjyvnlxxacqnbnp.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5a3FxeWp5dm5seHhhY3FuYm5wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMjgxOTcsImV4cCI6MjEwNTkwNDE5N30.zYif_jrbxdlNrsf5GrFvdctGonGOTiSLaUl-oks2yGU';
+        
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // Fetch Messages with Optional Filter
+        async function fetchMessages(filterDate = "") {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px;">Fetching messages...</td></tr>';
+
+            const { data, error } = await supabaseClient
+                .from('contact_messages')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Error fetching data:', error);
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: red;">Failed to load data. Error: ${error.message}</td></tr>`;
+                return;
+            }
+
+            let displayData = data;
+            
+            if (filterDate) {
+                displayData = data.filter(msg => {
+                    const msgDate = new Date(msg.created_at);
+                    const year = msgDate.getFullYear();
+                    const month = String(msgDate.getMonth() + 1).padStart(2, '0');
+                    const day = String(msgDate.getDate()).padStart(2, '0');
+                    const localDateString = `${year}-${month}-${day}`;
+                    
+                    return localDateString === filterDate;
+                });
+            }
+
+            if (!displayData || displayData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No messages found ${filterDate ? 'for selected date' : ''}.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = ''; 
+
+            // Added 'index' parameter to forEach to generate serial numbers
+            displayData.forEach((msg, index) => {
+                const dateObj = new Date(msg.created_at);
+                const formattedDate = dateObj.toLocaleDateString('en-IN') + ' ' + dateObj.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+                const row = `
+                    <tr>
+                        <td class="sr-no-cell">${index + 1}</td> <!-- Serial Number generated here -->
+                        <td style="font-size: 0.9em; color: #64748b;">${formattedDate}</td>
+                        <td><strong>${msg.name}</strong></td>
+                        <td><a href="mailto:${msg.email}">${msg.email}</a></td>
+                        <td>${msg.subject}</td>
+                        <td class="message-cell">${msg.message}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Apply Filter Logic
+        function applyFilter() {
+            const selectedDate = document.getElementById('dateFilter').value;
+            if (!selectedDate) {
+                alert("Please select a date first!");
+                return;
+            }
+            fetchMessages(selectedDate);
+        }
+
+        // Clear Filter Logic
+        function clearFilter() {
+            document.getElementById('dateFilter').value = '';
+            fetchMessages(); 
+        }
+
+        // Download PDF Logic
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Add Header Title
+            doc.setFontSize(18);
+            doc.setTextColor(15, 23, 42); 
+            doc.text("Vighnaharta Tech - Contact Messages", 14, 22);
+            
+            // Add Date of export
+            doc.setFontSize(10);
+            doc.setTextColor(100, 116, 139);
+            const currentDate = new Date().toLocaleDateString('en-IN');
+            doc.text(`Exported on: ${currentDate}`, 14, 30);
+
+            // Generate Table in PDF
+            doc.autoTable({
+                html: '#messageTable',
+                startY: 35,
+                theme: 'grid',
+                headStyles: { fillColor: [15, 23, 42] },
+                styles: { fontSize: 9, cellPadding: 4 },
+                columnStyles: {
+                    0: { cellWidth: 15, halign: 'center' }, // Sr No Column Width
+                    5: { cellWidth: 55 } // Limit message column width
+                }
+            });
+
+            // Save PDF
+            doc.save(`Vighnaharta_Messages_${currentDate}.pdf`);
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            fetchMessages();
+        };
+    </script>
+
+</body>
+</html>
