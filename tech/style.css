@@ -92,6 +92,17 @@ body {
     font-size: 1.8rem;
     color: var(--dark-bg);
     cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+#contactStatus[data-type="error"] {
+    color: #b42318;
+}
+
+#contactStatus[data-type="success"] {
+    color: #16834a;
 }
 
 /* =========================================

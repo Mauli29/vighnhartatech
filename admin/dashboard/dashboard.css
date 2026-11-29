@@ -1,0 +1,82 @@
+@import url("../shared/base.css");
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat-card i {
+    color: #7c3aed;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.stat-card p {
+    color: #85818f;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+.content-card {
+    margin-top: 22px;
+}
+
+.content-card a {
+    color: #7c3aed;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media(max-width:1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-height: 150px;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    #errorMessage {
+        margin-bottom: 12px;
+        border-radius: 8px;
+        color: #a33a44;
+    }
+}
+
+@media(max-width:500px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .stat-card {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    .stat-card i {
+        margin-bottom: 12px;
+    }
+
+    .stat-card h2 {
+        margin-top: 4px;
+    }
+}

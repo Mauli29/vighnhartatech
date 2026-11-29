@@ -1,0 +1,22 @@
+@import url("../shared/base.css");
+
+.team-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.team-form button {
+    justify-self: start;
+}
+
+.content-card {
+    margin-top: 22px;
+}
+
+@media(max-width:650px) {
+    .team-form {
+        grid-template-columns: 1fr;
+    }
+}

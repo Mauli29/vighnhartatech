@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team | Vighnaharta Tech</title>
+<link rel="stylesheet" href="team.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/auth.js"></script>
+<script src="../shared/common.js"></script>
+</head>
+<body>
+<div class="app-layout">
+<aside class="sidebar" id="sidebar"></aside>
+
+<main class="main-content">
+<header class="topbar">
+<div>
+<h1 class="page-title">Team Management</h1>
+<p class="page-subtitle">Manage Vighnaharta Tech team access</p>
+</div>
+<div class="admin-profile">
+<div><strong id="adminEmail"></strong><p id="adminRole"></p></div>
+<div class="admin-avatar" role="img" aria-label="Vighnaharta Tech">VT</div>
+</div>
+</header>
+
+<div class="card" data-owner-only hidden>
+<h3>Add Team Member</h3>
+<form id="teamForm" class="team-form">
+<input class="form-control" id="memberUID" placeholder="Supabase Auth User UID" required>
+<select class="form-control" id="memberRole">
+<option value="member">Member</option>
+<option value="owner">Owner</option>
+</select>
+<button class="primary-btn" type="submit">Add Existing Auth User</button>
+</form>
+</div>
+
+<p id="teamMessage" role="status" aria-live="polite"></p>
+
+<div class="card content-card">
+<div class="section-heading"><h3>Team Members</h3></div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Action</th></tr>
+</thead>
+<tbody id="teamRows"></tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<script src="team.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #09090f, #24113e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 40px 32px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h1 {
+    font-size: 27px;
+    color: #171717;
+}
+
+.logo h1 span {
+    color: #7c3aed;
+}
+
+.logo p {
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #777;
+}
+
+.login-card h2 {
+    font-size: 25px;
+    color: #171717;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    outline: none;
+    font-size: 14px;
+}
+
+.password-field {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.password-field input {
+    margin-bottom: 0;
+    padding-right: 68px;
+}
+
+.password-field button {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: auto;
+    padding: 8px;
+    background: transparent;
+    color: #6025c9;
+    font-size: 12px;
+    transform: translateY(-50%);
+}
+
+.password-field button:hover {
+    background: transparent;
+    color: #171717;
+}
+
+input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #7c3aed;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #6025c9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.text-button {
+    width: auto;
+    padding: 0;
+    margin: -4px 0 18px;
+    background: transparent;
+    color: #6025c9;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.text-button:hover {
+    background: transparent;
+    color: #171717;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+#message[data-type="error"] {
+    color: #c0392b;
+}
+
+#message[data-type="success"] {
+    color: #16834a;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #999;
+}

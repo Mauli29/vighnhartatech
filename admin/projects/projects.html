@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Vighnaharta Tech</title>
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/auth.js"></script>
+<script src="../shared/common.js"></script>
+</head>
+<body>
+<div class="app-layout">
+<aside class="sidebar" id="sidebar"></aside>
+
+<main class="main-content">
+<header class="topbar">
+<div>
+<h1 class="page-title">Projects & Portfolio</h1>
+<p class="page-subtitle">Upload and manage live demo projects</p>
+</div>
+<div class="admin-profile">
+<div><strong id="adminEmail"></strong><p id="adminRole"></p></div>
+<div class="admin-avatar" role="img" aria-label="Vighnaharta Tech">VT</div>
+</div>
+</header>
+
+<div class="card">
+<h3>Add Project</h3>
+
+<form id="projectForm" class="project-form">
+<label for="projectTitle">Project title</label>
+<input class="form-control" id="projectTitle" maxlength="160" placeholder="Project title" required>
+
+<label for="projectCategory">Category</label>
+<select class="form-control" id="projectCategory" required>
+<option value="">Select category</option>
+<option>Hospital</option>
+<option>Cafe / Restaurant</option>
+<option>Gym</option>
+<option>E-commerce</option>
+<option>Business Website</option>
+<option>Other</option>
+</select>
+
+<label for="projectDescription">Description</label>
+<textarea class="form-control" id="projectDescription" maxlength="5000" placeholder="Project description"></textarea>
+
+<label for="projectImage">Project Image (JPEG, PNG or WebP; max 5 MB)</label>
+<input class="form-control" id="projectImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+<label for="demoURL">Actual website URL</label>
+<input class="form-control" id="demoURL" type="url" placeholder="https://..." required>
+<small>Used by both View Website and Live Demo on the public catalogue.</small>
+
+<label class="publish-check">
+<input type="checkbox" id="publishProject">
+Publish project
+</label>
+
+<button class="primary-btn" type="submit" id="projectSubmit">Save Project</button>
+<button type="button" class="action-btn" id="cancelProjectEdit" hidden>Cancel edit</button>
+<p id="projectMessage" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<div class="card content-card">
+<div class="section-heading"><h3>All Projects</h3></div>
+<div id="projectList" class="project-grid"></div>
+</div>
+</main>
+</div>
+<script src="projects.js"></script>
+</body>
+</html>

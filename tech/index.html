@@ -17,9 +17,10 @@
         </div>
         
         <!-- Hamburger Menu Button (नवीन ऍड केलेला भाग) -->
-        <div class="menu-toggle" id="mobile-menu">
+        <button class="menu-toggle" id="mobile-menu" type="button"
+                aria-label="Toggle navigation" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
-        </div>
+        </button>
 
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
@@ -93,11 +94,12 @@
         <h2>Get In Touch</h2>
         <div class="contact-container">
             <form id="contactForm" class="contact-form">
-                <input type="text" id="name" placeholder="Your Name" required>
-                <input type="email" id="email" placeholder="Your Email Address" required>
-                <input type="text" id="subject" placeholder="Subject" required>
-                <textarea id="message" rows="5" placeholder="How can we help you?" required></textarea>
+                <input type="text" id="name" placeholder="Your Name" maxlength="100" required>
+                <input type="email" id="email" placeholder="Your Email Address" maxlength="254" required>
+                <input type="text" id="subject" placeholder="Subject" maxlength="160" required>
+                <textarea id="message" rows="5" placeholder="How can we help you?" maxlength="5000" required></textarea>
                 <button type="submit" class="btn-submit">Send Message</button>
+                <p id="contactStatus" role="status" aria-live="polite"></p>
             </form>
         </div>
     </section>
@@ -162,6 +164,7 @@
     </footer>
     <!-- Supabase Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../admin/shared/config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

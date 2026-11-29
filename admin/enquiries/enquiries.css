@@ -1,0 +1,45 @@
+@import url("../shared/base.css");
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.enquiry-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(160px, .75fr);
+    gap: 10px;
+    width: min(100%, 520px);
+}
+
+.form-control {
+    min-width: 120px;
+}
+
+.table-wrapper {
+    margin-top: 10px;
+}
+
+.row-actions {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.small-btn {
+    border: 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #7c3aed;
+    color: white;
+}
+
+@media(max-width:650px) {
+    .enquiry-filters {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+}

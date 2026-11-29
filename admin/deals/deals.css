@@ -1,0 +1,27 @@
+@import url("../shared/base.css");
+
+.deal-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.deal-form textarea {
+    grid-column: 1 / -1;
+    min-height: 75px;
+}
+
+.deal-form button {
+    justify-self: start;
+}
+
+@media(max-width:650px) {
+    .deal-form {
+        grid-template-columns: 1fr;
+    }
+
+    .deal-form textarea {
+        grid-column: auto;
+    }
+}
